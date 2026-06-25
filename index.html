@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeedMate - Digital Seed Exchange Community</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">SeedMate - Digital Seed Exchange Community</span>
+            </div>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link" data-en="Home" data-ta="முகப்பு">Home</a></li>
+                <li><a href="#exchange" class="nav-link" data-en="Seed Exchange" data-ta="விதை பரிமாற்றம்">Seed Exchange</a></li>
+                <li><a href="#recommendations" class="nav-link" data-en="Recommendations" data-ta="பரிந்துரைகள்">Recommendations</a></li>
+                <li><a href="#library" class="nav-link" data-en="Library" data-ta="நூலகம்">Library</a></li>
+                <li><a href="#community" class="nav-link" data-en="Community" data-ta="சமூகம்">Community</a></li>
+                <li><a href="#trading" class="nav-link" data-en="Trading" data-ta="வர்த்தகம்">Trading</a></li>
+            </ul>
+            
+            <div class="nav-right">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" id="engBtn">English</button>
+                    <button class="lang-btn" id="taBtn">தமிழ்</button>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title" data-en="Connect. Exchange. Grow Together." data-ta="இணைக்க. பரிமாற்றம். சேர்ந்து வளர்க.">
+                Connect. Exchange. Grow Together.
+            </h1>
+            <p class="hero-subtitle" data-en="Building a thriving farmer community through seed exchange and knowledge sharing" 
+               data-ta="விதை பரிமாற்றம் மற்றும் அறிவு பகிர்வு மூலம் செழிப்பான விவசாயிகள் சமூகத்தை உருவாக்குதல்">
+                Building a thriving farmer community through seed exchange and knowledge sharing
+            </p>
+            <button class="hero-btn" onclick="document.getElementById('exchange').scrollIntoView({behavior: 'smooth'})" 
+                    data-en="Get Started" data-ta="தொடங்குங்கள்">Get Started</button>
+        </div>
+        <div class="hero-illustration">🌾</div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Seed Exchange System -->
+        <section class="section" id="exchange">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Seed Exchange System" data-ta="விதை பரிமாற்ற அமைப்பு">
+                    Seed Exchange System
+                </h2>
+                <p class="section-desc" data-en="Connect with farmers and exchange seeds in your area" 
+                   data-ta="உங்கள் பகுதியில் உள்ள விவசாயிகளுடன் இணைந்து விதைகளை பரிமாறிக்கொள்ளுங்கள்">
+                    Connect with farmers and exchange seeds in your area
+                </p>
+            </div>
+            
+            <div class="exchange-form card">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="Your Name" data-ta="உங்கள் பெயர்">Your Name</label>
+                        <input type="text" id="farmerName" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Location" data-ta="இடம்">Location</label>
+                        <input type="text" id="farmerLocation" placeholder="District/Village">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="Seeds You Have" data-ta="உங்களிடம் உள்ள விதைகள்">Seeds You Have</label>
+                        <input type="text" id="seedsHave" placeholder="e.g., Tomato, Rice">
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Seeds You Need" data-ta="உங்களுக்கு தேவையான விதைகள்">Seeds You Need</label>
+                        <input type="text" id="seedsNeed" placeholder="e.g., Cotton, Groundnut">
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="addFarmerBtn" data-en="Add to Exchange" data-ta="பரிமாற்றத்தில் சேர்க்க">
+                    Add to Exchange
+                </button>
+            </div>
+
+            <div id="matchNotification" class="match-notification hidden"></div>
+            
+            <div class="farmers-grid" id="farmersGrid"></div>
+        </section>
+
+        <!-- Weather-Based Recommendations -->
+        <section class="section" id="recommendations">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Weather-Based Recommendations" data-ta="வானிலை அடிப்படையிலான பரிந்துரைகள்">
+                    Weather-Based Recommendations
+                </h2>
+                <p class="section-desc" data-en="Get smart crop suggestions based on your location and season" 
+                   data-ta="உங்கள் இடம் மற்றும் பருவத்தின் அடிப்படையில் சிறந்த பயிர் பரிந்துரைகளைப் பெறுங்கள்">
+                    Get smart crop suggestions based on your location and season
+                </p>
+            </div>
+            
+            <div class="weather-form card">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-en="Select District" data-ta="மாவட்டத்தை தேர்ந்தெடுக்கவும்">Select District</label>
+                        <select id="districtSelect">
+                            <option value="">Choose District</option>
+                            <option value="Coimbatore">Coimbatore / கோயம்புத்தூர்</option>
+                            <option value="Erode">Erode / ஈரோடு</option>
+                            <option value="Salem">Salem / சேலம்</option>
+                            <option value="Madurai">Madurai / மதுரை</option>
+                            <option value="Tiruchirappalli">Tiruchirappalli / திருச்சி</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label data-en="Select Month" data-ta="மாதத்தை தேர்ந்தெடுக்கவும்">Select Month</label>
+                        <select id="monthSelect">
+                            <option value="">Choose Month</option>
+                            <option value="January">January / ஜனவரி</option>
+                            <option value="February">February / பிப்ரவரி</option>
+                            <option value="March">March / மார்ச்</option>
+                            <option value="April">April / ஏப்ரல்</option>
+                            <option value="May">May / மே</option>
+                            <option value="June">June / ஜூன்</option>
+                            <option value="July">July / ஜூலை</option>
+                            <option value="August">August / ஆகஸ்ட்</option>
+                            <option value="September">September / செப்டம்பர்</option>
+                            <option value="October">October / அக்டோபர்</option>
+                            <option value="November">November / நவம்பர்</option>
+                            <option value="December">December / டிசம்பர்</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="getRecommendationBtn" data-en="Get Recommendations" data-ta="பரிந்துரைகளைப் பெறுங்கள்">
+                    Get Recommendations
+                </button>
+            </div>
+
+            <div id="recommendationResult" class="recommendation-result hidden"></div>
+        </section>
+
+        <!-- Seed Library -->
+        <section class="section" id="library">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Seed Knowledge Library" data-ta="விதை அறிவு நூலகம்">
+                    Seed Knowledge Library
+                </h2>
+                <p class="section-desc" data-en="Search and learn about different crops and their requirements" 
+                   data-ta="பல்வேறு பயிர்கள் மற்றும் அவற்றின் தேவைகளைப் பற்றி தேடி அறியுங்கள்">
+                    Search and learn about different crops and their requirements
+                </p>
+            </div>
+            
+            <div class="search-box card">
+                <input type="text" id="seedSearch" placeholder="Search for crops... / பயிர்களைத் தேடுங்கள்...">
+                <button class="btn btn-secondary" id="searchBtn" data-en="Search" data-ta="தேடு">Search</button>
+            </div>
+
+            <div id="seedInfo" class="seed-info-result hidden"></div>
+        </section>
+
+        <!-- Local Farmer Connect Map -->
+        <section class="section" id="community">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Local Farmer Community" data-ta="உள்ளூர் விவசாயிகள் சமூகம்">
+                    Local Farmer Community
+                </h2>
+                <p class="section-desc" data-en="Discover and connect with farmers in your region" 
+                   data-ta="உங்கள் பகுதியில் உள்ள விவசாயிகளைக் கண்டறிந்து இணையுங்கள்">
+                    Discover and connect with farmers in your region
+                </p>
+            </div>
+            
+            <div class="map-container card">
+                <div class="map-placeholder">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2019526.6724090837!2d77.58265284999999!3d10.9094334!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c582b1189633%3A0x559475cc463361f0!2sTamil%20Nadu!5e0!3m2!1sen!2sin!4v1234567890" 
+                            width="100%" 
+                            height="100%" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy">
+                    </iframe>
+                </div>
+                <div class="farmers-list">
+                    <h3 data-en="Farmers in Your Area" data-ta="உங்கள் பகுதியில் உள்ள விவசாயிகள்">Farmers in Your Area</h3>
+                    <div id="farmersList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crop Trading Section -->
+        <section class="section" id="trading">
+            <div class="section-header">
+                <h2 class="section-title" data-en="Organic Products Trading" data-ta="இயற்கை விளைபொருள் வர்த்தகம்">
+                    Organic Products Trading
+                </h2>
+                <p class="section-desc" data-en="Marketplace for buying and selling organic seeds and products" 
+                   data-ta="இயற்கை விதைகள் மற்றும் பொருட்களை வாங்க மற்றும் விற்க சந்தை">
+                    Marketplace for buying and selling organic seeds and products
+                </p>
+            </div>
+            
+            <div class="trading-grid">
+                <div class="trade-card">
+                    <div class="trade-image">🌰</div>
+                    <h3 data-en="Organic Groundnut Seeds" data-ta="இயற்கை வேர்க்கடலை விதைகள்">Organic Groundnut Seeds</h3>
+                    <p class="price">₹50 <span data-en="/ Pack" data-ta="/ பேக்">/ Pack</span></p>
+                    <button class="btn btn-disabled" disabled data-en="Coming Soon" data-ta="விரைவில்">Coming Soon</button>
+                </div>
+                <div class="trade-card">
+                    <div class="trade-image">🌾</div>
+                    <h3 data-en="Organic Rice Seeds" data-ta="இயற்கை அரிசி விதைகள்">Organic Rice Seeds</h3>
+                    <p class="price">₹80 <span data-en="/ Kg" data-ta="/ கிலோ">/ Kg</span></p>
+                    <button class="btn btn-disabled" disabled data-en="Coming Soon" data-ta="விரைவில்">Coming Soon</button>
+                </div>
+                <div class="trade-card">
+                    <div class="trade-image">🌱</div>
+                    <h3 data-en="Organic Cotton Seeds" data-ta="இயற்கை பருத்தி விதைகள்">Organic Cotton Seeds</h3>
+                    <p class="price">₹60 <span data-en="/ Pack" data-ta="/ பேக்">/ Pack</span></p>
+                    <button class="btn btn-disabled" disabled data-en="Coming Soon" data-ta="விரைவில்">Coming Soon</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>SeedMate</h3>
+                <p data-en="Empowering farmers through community and technology" 
+                   data-ta="சமூகம் மற்றும் தொழில்நுட்பம் மூலம் விவசாயிகளுக்கு அதிகாரம் அளித்தல்">
+                    Empowering farmers through community and technology
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Quick Links" data-ta="விரைவு இணைப்புகள்">Quick Links</h3>
+                <ul>
+                    <li><a href="#exchange" data-en="Seed Exchange" data-ta="விதை பரிமாற்றம்">Seed Exchange</a></li>
+                    <li><a href="#recommendations" data-en="Recommendations" data-ta="பரிந்துரைகள்">Recommendations</a></li>
+                    <li><a href="#library" data-en="Library" data-ta="நூலகம்">Library</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3 data-en="Contact" data-ta="தொடர்பு">Contact</h3>
+                <p>📧 info@seedmate.com</p>
+                <p>📱 +91 12345 67890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p data-en="© 2025 SeedMate - All Rights Reserved" 
+               data-ta="© 2025 சீட்மேட் - அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை">
+                © 2025 SeedMate - All Rights Reserved
+            </p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
